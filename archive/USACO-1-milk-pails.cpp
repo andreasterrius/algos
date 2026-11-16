@@ -43,6 +43,7 @@ void tc() {
   int answer = 0;
   int n = m / min(x, y);
   for (int i = 0; i <= n; ++i) {
+
     int xCount = i;
     int yCount = (m - xCount * x) / y;
 
@@ -52,6 +53,16 @@ void tc() {
 
   cout << answer << endl;
 }
+
+// Ember Utama (M): 77
+// Cari kombinasi antara 17 dan 25 yang < 77 tapi paling besar.
+// 0*17 + 0*25 < 77.
+// dari semua percobaan a,b cari maksimal.
+
+// 17 25 77
+
+// Time complexity: O(n^2) 1000^2 (1_000_000)
+// a*17, b*25 < 77
 
 int main() {
 

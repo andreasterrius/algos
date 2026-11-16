@@ -34,47 +34,43 @@ typedef pair<ull, ull> pull;
   }
 #define MODL 1000000007
 
-// USACO Bronze - Diamond Collector
 void tc() {
-  int n, k;
-  cin >> n >> k;
-  int arr[10001] = {0};
-  int cumul[20001] = {0};
-  for (int i = 1; i <= n; ++i) {
-    int k;
-    cin >> k;
-    arr[k] += 1;
+  int n;
+  cin >> n;
+
+  if (n == 1) {
+    cout << 1 << endl;
+    return;
+  }
+  if (n == 2) {
+    cout << "-1" << endl;
+    return;
   }
 
-  int answer = 0;
-  for (int i = 1; i <= 10000; ++i) {
-    cumul[i] = cumul[i - 1] + arr[i];
-    int left = max(0, i - k - 1);
-    answer = max(answer, cumul[i] - cumul[left]);
+  ull total = 3;
+  cout << "1 2 ";
+  for (int i = 2; i < n; ++i) {
+    cout << total << " ";
+    total *= 2;
   }
-
-  cout << answer;
+  cout << endl;
 }
-
-// 1 => 2
-// 3 => 1
-// 4 => 1
-// 6 => 1
 
 int main() {
 
   // USACO
-
-  freopen("diamond.in", "r", stdin);
-  freopen("diamond.out", "w", stdout);
-  tc();
+  // freopen("gymnastics.in", "r", stdin);
+  // freopen("gymnastics.out", "w", stdout);
+  // tc();
 
   // CF
-  /*
+  int n;
   cin >> n;
   while (n--) {
     tc();
   }
-  */
+
   return 0;
 }
+
+// 1 2 3 6 12 24 48
