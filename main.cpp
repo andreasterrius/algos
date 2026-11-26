@@ -36,27 +36,47 @@ typedef pair<ull, ull> pull;
 
 // 2290B
 void tc() {
-  int len;
-  cin >> len;
-  string inp;
-  cin >> inp;
+  int n, k;
+  cin >> n >> k;
 
-  int ans = 0;
-  char next = 'R';
-  for (int i = 0; i < inp.size(); ++i) {
-    if (inp[i] == next) {
-      if (inp[i] == 'R')
-        next = 'B';
-      else if (inp[i] == 'B')
-        next = 'R';
-      continue;
-    } else {
-      // next stays
-      ans++;
-    }
+  ull ans = 0;
+
+  vector<ull> arr;
+  vector<ull> prefix;
+  unordered_map<int, int> remC;
+  arr.push_back(0);
+  prefix.push_back(0);
+  for (int i = 0; i < n; ++i) {
+    int a;
+    cin >> a;
+    arr.push_back(a);
+    prefix.push_back(prefix.back() + a);
   }
+
+  for (int i = k + 1; i <= n; ++i) {
+    int left = i - k - 1;
+    int right = i;
+
+    // keep the count of the left rem
+    int rem = prefix[left] % k;
+    remC[rem] += 1;
+
+    // find how many matching rem is in the map
+    int rightRem = prefix[right] % k;
+    ans += remC[rightRem];
+
+    // for (auto &[k, v] : remC) {
+    //   cout << "remC: " << k << ":" << v << "|";
+    // }
+    // cout << endl;
+  }
+
   cout << ans << endl;
 }
+
+// 0 1 2 3 4 5
+// 0 2 1 3 1 4
+// 0 2 3 6 7 11
 
 int main() {
 
