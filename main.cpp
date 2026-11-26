@@ -34,26 +34,28 @@ typedef pair<ull, ull> pull;
   }
 #define MODL 1000000007
 
+// 2290B
 void tc() {
-  int n;
-  cin >> n;
+  int len;
+  cin >> len;
+  string inp;
+  cin >> inp;
 
-  if (n == 1) {
-    cout << 1 << endl;
-    return;
+  int ans = 0;
+  char next = 'R';
+  for (int i = 0; i < inp.size(); ++i) {
+    if (inp[i] == next) {
+      if (inp[i] == 'R')
+        next = 'B';
+      else if (inp[i] == 'B')
+        next = 'R';
+      continue;
+    } else {
+      // next stays
+      ans++;
+    }
   }
-  if (n == 2) {
-    cout << "-1" << endl;
-    return;
-  }
-
-  ull total = 3;
-  cout << "1 2 ";
-  for (int i = 2; i < n; ++i) {
-    cout << total << " ";
-    total *= 2;
-  }
-  cout << endl;
+  cout << ans << endl;
 }
 
 int main() {
