@@ -34,66 +34,7 @@ typedef pair<ull, ull> pull;
   }
 #define MODL 1000000007
 
-// -1 means not possible
-ll minimumK(ll a, ll b, ll c) {
-  if (a == b && b == c) {
-    return -1;
-  }
-  if (a > b || b > c || a > c) {
-    return 0;
-  }
-  return min(b - a + 1, min(c - b + 1, c - a + 1));
-}
-
-typedef ll sum_t;
-typedef ll cost_t;
-
-// 2275D
-void tc() {
-  int n;
-  ll k;
-  cin >> n >> k;
-
-  vector<pair<sum_t, cost_t>> container;
-
-  for (int i = 0; i < n; ++i) {
-    ll a, b, c;
-    cin >> a >> b >> c;
-    ll cost = minimumK(a, b, c) * 2;
-    ll sum = a + b + c;
-    container.push_back({sum, cost});
-  }
-  std::sort(container.begin(), container.end());
-
-  int lookAhead = 1;
-  int carryCost = 1;
-  for (auto &[sum, cost] : container) {
-    // not possible to bump this triplet
-    if (cost == -2) {
-      cout << sum << endl;
-      return;
-    }
-    // not enough energy to bump this triplet (to make it good)
-    else if (k - cost <= 0) {
-      cout << sum << endl;
-      return;
-    }
-    k -= cost;
-    ll targetSum = LONG_LONG_MAX;
-    if (lookAhead < container.size()) {
-      targetSum = container[lookAhead].first;
-    }
-    ll carryStep = k / carryCost;
-    if (sum + carryStep < targetSum) {
-      cout << sum + carryStep << endl;
-      return;
-    }
-    k = k - (carryCost * (targetSum - sum));
-
-    carryCost++;
-    lookAhead++;
-  }
-}
+void tc() {}
 
 int main() {
 
@@ -109,6 +50,20 @@ int main() {
     tc();
   }
 
+  // LC
+  // Trie t;
+  // t.insert("akasha");
+  // t.insert("pitlord");
+  // t.insert("pitman");
+  // t.insert("akashi");
+  //
+  // cout << t.search("akasha");
+  // cout << t.search("pitman");
+  // cout << t.startsWith("aka");
+  // cout << t.startsWith("busta");
+  //
+  // cout << t.search("akasho");
+  //
   return 0;
 }
 
