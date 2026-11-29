@@ -34,49 +34,66 @@ typedef pair<ull, ull> pull;
   }
 #define MODL 1000000007
 
-// 2290B
-void tc() {
-  int n, k;
-  cin >> n >> k;
-
-  ull ans = 0;
-
-  vector<ull> arr;
-  vector<ull> prefix;
-  unordered_map<int, int> remC;
-  arr.push_back(0);
-  prefix.push_back(0);
-  for (int i = 0; i < n; ++i) {
-    int a;
-    cin >> a;
-    arr.push_back(a);
-    prefix.push_back(prefix.back() + a);
+// -1 means not possible
+ll minimumK(ll a, ll b, ll c) {
+  if (a == b && b == c) {
+    return -1;
   }
-
-  for (int i = k + 1; i <= n; ++i) {
-    int left = i - k - 1;
-    int right = i;
-
-    // keep the count of the left rem
-    int rem = prefix[left] % k;
-    remC[rem] += 1;
-
-    // find how many matching rem is in the map
-    int rightRem = prefix[right] % k;
-    ans += remC[rightRem];
-
-    // for (auto &[k, v] : remC) {
-    //   cout << "remC: " << k << ":" << v << "|";
-    // }
-    // cout << endl;
+  if (a > b || b > c || a > c) {
+    return 0;
   }
-
-  cout << ans << endl;
+  return min(b - a + 1, min(c - b + 1, c - a + 1));
 }
 
-// 0 1 2 3 4 5
-// 0 2 1 3 1 4
-// 0 2 3 6 7 11
+typedef ll sum_t;
+typedef ll cost_t;
+
+// 2275D
+void tc() {
+  int n;
+  ll k;
+  cin >> n >> k;
+
+  vector<pair<sum_t, cost_t>> container;
+
+  for (int i = 0; i < n; ++i) {
+    ll a, b, c;
+    cin >> a >> b >> c;
+    ll cost = minimumK(a, b, c) * 2;
+    ll sum = a + b + c;
+    container.push_back({sum, cost});
+  }
+  std::sort(container.begin(), container.end());
+
+  int lookAhead = 1;
+  int carryCost = 1;
+  for (auto &[sum, cost] : container) {
+    // not possible to bump this triplet
+    if (cost == -2) {
+      cout << sum << endl;
+      return;
+    }
+    // not enough energy to bump this triplet (to make it good)
+    else if (k - cost <= 0) {
+      cout << sum << endl;
+      return;
+    }
+    k -= cost;
+    ll targetSum = LONG_LONG_MAX;
+    if (lookAhead < container.size()) {
+      targetSum = container[lookAhead].first;
+    }
+    ll carryStep = k / carryCost;
+    if (sum + carryStep < targetSum) {
+      cout << sum + carryStep << endl;
+      return;
+    }
+    k = k - (carryCost * (targetSum - sum));
+
+    carryCost++;
+    lookAhead++;
+  }
+}
 
 int main() {
 
