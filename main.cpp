@@ -34,7 +34,96 @@ typedef pair<ull, ull> pull;
   }
 #define MODL 1000000007
 
-void tc() {}
+void tc() {
+  int n;
+  cin >> n;
+
+  ull a[200001], b[200001];
+  for (int i = 0; i < n; ++i) {
+    cin >> a[i];
+  }
+  for (int i = 0; i < n; ++i) {
+    cin >> b[i];
+  }
+
+  if (n == 1) {
+    cout << (a[0] == b[0] ? 2 : 1) << endl;
+    return;
+  }
+
+  ull left[200001], right[200001];
+
+  ull fromRight = 0;
+  ull fromLeft = 0;
+  left[0] = 0;
+  right[0] = 0;
+  for (int i = 1; i < n; ++i) {
+    int cnt = 0;
+
+    // COUNT LEFT
+    // vertical line
+    if (a[i - 1] == b[i - 1]) {
+      cnt += 2;
+    } else {
+      cnt += 1;
+    }
+
+    // diagonal to top right
+    if (b[i - 1] == a[i]) {
+      cnt += 2;
+    } else {
+      cnt += 1;
+    }
+
+    // right line
+    if (i == n - 1) {
+      if (a[i] == b[i])
+        cnt += 2;
+      else
+        cnt += 1;
+    }
+
+    left[i] = cnt;
+
+    // COUNT RIGHT
+    // top left -> bottom right
+    cnt = 0;
+    if (a[i - 1] == b[i]) {
+      cnt += 2;
+    } else {
+      cnt += 1;
+    }
+
+    if (a[i] == b[i - 1]) {
+      cnt += 2;
+    } else {
+      cnt += 1;
+    }
+
+    // final vertical
+    if (i == n - 1) {
+      if (a[i] == b[i])
+        cnt += 2;
+      else
+        cnt += 1;
+    }
+
+    right[i] = cnt;
+    fromRight += cnt;
+  }
+
+  // cout << "fl " << fromLeft << " | fr " << fromRight << endl;
+
+  ull answer = 0;
+  for (int i = 0; i < n; ++i) {
+    answer = max(answer, fromLeft + fromRight);
+    fromLeft += left[i];
+    fromRight -= right[i];
+  }
+  answer = max(answer, fromLeft + fromRight);
+
+  cout << answer << endl;
+}
 
 int main() {
 
