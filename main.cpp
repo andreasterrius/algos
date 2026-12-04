@@ -34,96 +34,97 @@ typedef pair<ull, ull> pull;
   }
 #define MODL 1000000007
 
-void tc() {
-  int n;
-  cin >> n;
+#define END ('z' + 1)
+#define TEMP ('z' + 2)
 
-  ull a[200001], b[200001];
-  for (int i = 0; i < n; ++i) {
-    cin >> a[i];
-  }
-  for (int i = 0; i < n; ++i) {
-    cin >> b[i];
-  }
+class Solution {
+  struct Node {
+    Node *next[28] = {};
+    char val;
+  };
 
-  if (n == 1) {
-    cout << (a[0] == b[0] ? 2 : 1) << endl;
-    return;
-  }
+  Node *root = new Node();
 
-  ull left[200001], right[200001];
-
-  ull fromRight = 0;
-  ull fromLeft = 0;
-  left[0] = 0;
-  right[0] = 0;
-  for (int i = 1; i < n; ++i) {
-    int cnt = 0;
-
-    // COUNT LEFT
-    // vertical line
-    if (a[i - 1] == b[i - 1]) {
-      cnt += 2;
-    } else {
-      cnt += 1;
+  void addWord(string &word) {
+    Node *curr = root;
+    for (int i = 0; i < word.size(); ++i) {
+      char letter = word[i] - 'a';
+      if (curr->next[letter] == nullptr) {
+        curr->next[letter] = new Node();
+        curr->next[letter]->val = letter;
+      }
+      curr = curr->next[letter];
     }
 
-    // diagonal to top right
-    if (b[i - 1] == a[i]) {
-      cnt += 2;
-    } else {
-      cnt += 1;
+    if (curr->next[END - 'a'] == nullptr) {
+      curr->next[END - 'a'] = new Node();
+      curr->next[END - 'a']->val = END - 'a';
     }
-
-    // right line
-    if (i == n - 1) {
-      if (a[i] == b[i])
-        cnt += 2;
-      else
-        cnt += 1;
-    }
-
-    left[i] = cnt;
-
-    // COUNT RIGHT
-    // top left -> bottom right
-    cnt = 0;
-    if (a[i - 1] == b[i]) {
-      cnt += 2;
-    } else {
-      cnt += 1;
-    }
-
-    if (a[i] == b[i - 1]) {
-      cnt += 2;
-    } else {
-      cnt += 1;
-    }
-
-    // final vertical
-    if (i == n - 1) {
-      if (a[i] == b[i])
-        cnt += 2;
-      else
-        cnt += 1;
-    }
-
-    right[i] = cnt;
-    fromRight += cnt;
   }
 
-  // cout << "fl " << fromLeft << " | fr " << fromRight << endl;
+  /*
+    // cat, cart, bat, bard
+    root -> c -> a -> t
+                   -> r -> t
+            b -> a -> t
+                   -> r -> d
 
-  ull answer = 0;
-  for (int i = 0; i < n; ++i) {
-    answer = max(answer, fromLeft + fromRight);
-    fromLeft += left[i];
-    fromRight -= right[i];
+   * */
+
+public:
+  unordered_set<string> answer;
+  void dfs(int x, int y, vector<vector<char>> &board, string path, Node *curr) {
+    char now = board[x][y];
+    board[x][y] = TEMP;
+    if (curr->val != END - 'a' && curr != root) {
+      path += (curr->val + 'a');
+    }
+    if (curr->next[END - 'a'] != nullptr) {
+      answer.insert(path);
+    }
+
+    // left
+    if (x - 1 >= 0 && curr->next[board[x - 1][y] - 'a'] != nullptr) {
+      dfs(x - 1, y, board, path, curr->next[board[x - 1][y] - 'a']);
+    }
+    // top
+    if (y - 1 >= 0 && curr->next[board[x][y - 1] - 'a'] != nullptr) {
+      dfs(x, y - 1, board, path, curr->next[board[x][y - 1] - 'a']);
+    }
+    // right
+    if (x + 1 < board.size() && curr->next[board[x + 1][y] - 'a'] != nullptr) {
+      dfs(x + 1, y, board, path, curr->next[board[x + 1][y] - 'a']);
+    }
+    // bottom
+    if (y + 1 < board[x].size() &&
+        curr->next[board[x][y + 1] - 'a'] != nullptr) {
+      dfs(x, y + 1, board, path, curr->next[board[x][y + 1] - 'a']);
+    }
+    board[x][y] = now;
   }
-  answer = max(answer, fromLeft + fromRight);
 
-  cout << answer << endl;
-}
+  vector<string> findWords(vector<vector<char>> &board, vector<string> &words) {
+    // build the trie first
+    for (int i = 0; i < words.size(); ++i) {
+      addWord(words[i]);
+    }
+
+    auto traversed = board;
+
+    for (int i = 0; i < board.size(); ++i) {
+      for (int j = 0; j < board[i].size(); ++j) {
+        Node *curr = root->next[board[i][j] - 'a'];
+        if (curr != nullptr) {
+          dfs(i, j, board, "", curr);
+        }
+      }
+    }
+
+    return vector<string>(answer.begin(), answer.end());
+  }
+};
+
+void tc() {}
 
 int main() {
 
@@ -140,19 +141,7 @@ int main() {
   }
 
   // LC
-  // Trie t;
-  // t.insert("akasha");
-  // t.insert("pitlord");
-  // t.insert("pitman");
-  // t.insert("akashi");
-  //
-  // cout << t.search("akasha");
-  // cout << t.search("pitman");
-  // cout << t.startsWith("aka");
-  // cout << t.startsWith("busta");
-  //
-  // cout << t.search("akasho");
-  //
+
   return 0;
 }
 
