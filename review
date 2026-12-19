@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Spaced-repetition review of archived solutions.
+#   ./review            open the browser UI
+#   ./review <cmd> ...  any srs/review.py command (add, list, rm, review, --all, -h)
+dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ $# -eq 0 ]; then set -- ui; fi
+exec python3 "$dir/srs/review.py" "$@"

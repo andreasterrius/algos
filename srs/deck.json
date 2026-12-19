@@ -1,0 +1,12 @@
+{
+  "NC-koko-banana.cpp": {
+    "added": "2026-12-19",
+    "answer": "binary search, but canFinish is a custom check",
+    "due": "2026-12-19",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/eating-bananas/solution?list=neetcode150",
+    "reps": 0
+  }
+}
