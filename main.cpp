@@ -35,27 +35,49 @@ typedef pair<ull, ull> pull;
   that means
 #define MODL 1000000007
 
-#define END ('z' + 1)
-#define TEMP ('z' + 2)
-
 class Solution {
 public:
-  int leastInterval(vector<char> &tasks, int n) {
-    vector<int> cnt(26, 0);
-    for (auto t : tasks) {
-      cnt[t - 'A']++;
-    }
-    int hidx = max_element(cnt.begin(), cnt.end()) - cnt.begin();
-    int ties = 0;
-    for (int i = 0; i < 26; ++i) {
-      if (cnt[hidx] == cnt[i])
-        ties++;
-    }
+  int dp[101] = {};
 
-    cnt[hidx]--;
-    return max(cnt[hidx] * (n + 1) + ties, (int)tasks.size());
+  int bt(string &s, int curr) {
+    if (curr >= s.size()) {
+      dp[curr] = 1;
+      return 1;
+    }
+    if (s[curr] == '0') {
+      dp[curr] = 0;
+      return 0;
+    }
+    if (dp[curr] != -1)
+      return dp[curr];
+    int a = 0;
+    if (curr + 1 < s.size() && (s[curr] == '1') ||
+        (s[curr] == '2' && s[curr + 1] >= '0' && s[curr + 1] <= '6')) {
+      a = bt(s, curr + 2);
+    }
+    int d = a + bt(s, curr + 1);
+    dp[curr] = d;
+    return d;
+  }
+
+  int numDecodings(string s) {
+    for (int i = 0; i < 101; ++i) {
+      dp[i] = -1;
+    }
+    return bt(s, 0);
   }
 };
+
+// 101
+// 1 1
+// 10 1
+
+// at every index we can decide whether to take 1 or take 2
+// take 1 => always
+// take 2 => when it starts with either 1 or 2
+
+// 213
+// 120
 
 // n = 3
 // A . . . A . . . A

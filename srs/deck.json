@@ -1,4 +1,14 @@
 {
+  "NC-decode-ways.cpp": {
+    "added": "2026-12-19",
+    "answer": "this is dp (but it feels like backtracking)",
+    "due": "2026-12-19",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/decode-ways/question?list=neetcode150",
+    "reps": 0
+  },
   "NC-koko-banana.cpp": {
     "added": "2026-12-19",
     "answer": "binary search, but canFinish is a custom check",
