@@ -35,30 +35,33 @@ typedef pair<ull, ull> pull;
 
 #define MODL 1000000007
 
-#define END ('z' + 1)
-#define TEMP ('z' + 2)
-
 class Solution {
 public:
-  bool dfs(TreeNode *root, int left, int right) {
-    if (root == nullptr)
-      return true;
-    if (root->val <= left || root->val >= right) {
-      return false;
+  ListNode *addTwoNumbers(ListNode *l1, ListNode *l2) {
+    ListNode *ans = new ListNode(-1);
+    ListNode *curr = ans;
+    int carry = 0;
+    while (l1 != nullptr || l2 != nullptr) {
+
+      int l1val = l1 != nullptr ? l1->val : 0;
+      int l2val = l2 != nullptr ? l2->val : 0;
+      int sum = l1val + l2val + carry;
+      carry = sum / 10;
+      sum = sum % 10;
+
+      curr->next = new ListNode(sum);
+      curr = curr->next;
+      if (l1 != nullptr)
+        l1 = l1->next;
+      if (l2 != nullptr)
+        l2 = l2->next;
     }
-    // if this is valid then
-    return dfs(root->left, left, root->val) &&
-           dfs(root->right, root->val, right);
+    if (carry == 1) {
+      curr->next = new ListNode(carry);
+    }
+    return ans->next;
   }
-
-  bool isValidBST(TreeNode *root) { return dfs(root, -INT_MAX, INT_MAX); }
 };
-
-// aabaacadef
-// 0123456
-
-// dabcb
-// aaaaa
 
 void tc() {}
 
