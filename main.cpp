@@ -31,56 +31,48 @@ typedef pair<ull, ull> pull;
     for (int _j = 0; _j < y; ++_j)                                             \
       cout << arr[_i][_j] << " ";                                              \
     cout << "\n";                                                              \
-  }                                                                            \
-  that means
+  }
+
 #define MODL 1000000007
+
+#define END ('z' + 1)
+#define TEMP ('z' + 2)
 
 class Solution {
 public:
-  int dp[101] = {};
+  vector<int> partitionLabels(string s) {
+    if (s.size() == 0)
+      return {};
 
-  int bt(string &s, int curr) {
-    if (curr >= s.size()) {
-      dp[curr] = 1;
-      return 1;
+    vector<int> ans;
+    unordered_map<char, int> rightMost;
+    for (int i = 0; i < s.size(); ++i) {
+      // not found
+      rightMost[s[i]] = max(i, rightMost[s[i]]);
     }
-    if (s[curr] == '0') {
-      dp[curr] = 0;
-      return 0;
-    }
-    if (dp[curr] != -1)
-      return dp[curr];
-    int a = 0;
-    if (curr + 1 < s.size() && (s[curr] == '1') ||
-        (s[curr] == '2' && s[curr + 1] >= '0' && s[curr + 1] <= '6')) {
-      a = bt(s, curr + 2);
-    }
-    int d = a + bt(s, curr + 1);
-    dp[curr] = d;
-    return d;
-  }
 
-  int numDecodings(string s) {
-    for (int i = 0; i < 101; ++i) {
-      dp[i] = -1;
+    int right = -1;
+    int count = 1;
+    for (int i = 0; i < s.size(); ++i) {
+      int left = i;
+      right = max(right, rightMost[s[i]]);
+      if (right == left) {
+        ans.push_back(count);
+        count = 1;
+        right = -1;
+      } else {
+        count++;
+      }
     }
-    return bt(s, 0);
+    return ans;
   }
 };
 
-// 101
-// 1 1
-// 10 1
+// aabaacadef
+// 0123456
 
-// at every index we can decide whether to take 1 or take 2
-// take 1 => always
-// take 2 => when it starts with either 1 or 2
-
-// 213
-// 120
-
-// n = 3
-// A . . . A . . . A
+// dabcb
+// aaaaa
 
 void tc() {}
 
