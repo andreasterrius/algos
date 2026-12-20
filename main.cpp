@@ -40,32 +40,18 @@ typedef pair<ull, ull> pull;
 
 class Solution {
 public:
-  vector<int> partitionLabels(string s) {
-    if (s.size() == 0)
-      return {};
-
-    vector<int> ans;
-    unordered_map<char, int> rightMost;
-    for (int i = 0; i < s.size(); ++i) {
-      // not found
-      rightMost[s[i]] = max(i, rightMost[s[i]]);
+  bool dfs(TreeNode *root, int left, int right) {
+    if (root == nullptr)
+      return true;
+    if (root->val <= left || root->val >= right) {
+      return false;
     }
-
-    int right = -1;
-    int count = 1;
-    for (int i = 0; i < s.size(); ++i) {
-      int left = i;
-      right = max(right, rightMost[s[i]]);
-      if (right == left) {
-        ans.push_back(count);
-        count = 1;
-        right = -1;
-      } else {
-        count++;
-      }
-    }
-    return ans;
+    // if this is valid then
+    return dfs(root->left, left, root->val) &&
+           dfs(root->right, root->val, right);
   }
+
+  bool isValidBST(TreeNode *root) { return dfs(root, -INT_MAX, INT_MAX); }
 };
 
 // aabaacadef
