@@ -37,31 +37,45 @@ typedef pair<ull, ull> pull;
 
 class Solution {
 public:
-  ListNode *addTwoNumbers(ListNode *l1, ListNode *l2) {
-    ListNode *ans = new ListNode(-1);
-    ListNode *curr = ans;
-    int carry = 0;
-    while (l1 != nullptr || l2 != nullptr) {
+  bool f = false;
+  int dp[10001] = {};
 
-      int l1val = l1 != nullptr ? l1->val : 0;
-      int l2val = l2 != nullptr ? l2->val : 0;
-      int sum = l1val + l2val + carry;
-      carry = sum / 10;
-      sum = sum % 10;
+  int coinChange(vector<int> &coins, int amount) {
+    for (int i = 0; i < 10001; ++i) {
+      dp[i] = amount + 1;
+    }
+    dp[0] = 0;
+    // dp[1] = -1 or 1
+    // dp[2] = min memo[2-coin[i]] or -1 or 1 (coin exist)
+    // dp[3] = min memo[3-coin[i]] or -1 or 1 (coin exist)
+    // dp[4] = min memo[4-coin[i]] or -1 or 1 (coin exist)
+    // all the way up to dp[amount]
 
-      curr->next = new ListNode(sum);
-      curr = curr->next;
-      if (l1 != nullptr)
-        l1 = l1->next;
-      if (l2 != nullptr)
-        l2 = l2->next;
+    for (int i = 1; i <= amount; ++i) {
+      for (auto c : coins) {
+        int leftOver = i - c;
+        if (i - c < 0)
+          continue;
+        dp[i] = min(dp[i], dp[leftOver] + 1);
+      }
     }
-    if (carry == 1) {
-      curr->next = new ListNode(carry);
+    if (dp[amount] > amount) {
+      return -1;
     }
-    return ans->next;
+    return dp[amount];
   }
 };
+
+// t=3
+// 1 2 3
+// 1 1 1 (3)
+// 1 1 2 (ff)
+// 1 1 3 (ff)
+// 1 2 (2)
+// 1 3 (ff)
+// 2 2 (ff)
+// 2 3 (ff)
+// 3 (1)
 
 void tc() {}
 

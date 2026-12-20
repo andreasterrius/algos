@@ -1,4 +1,24 @@
 {
+  "NC-coin-change-i.cpp": {
+    "added": "2026-12-20",
+    "answer": "DP medium (bottom up seems easier for this one)",
+    "due": "2026-12-20",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "",
+    "reps": 0
+  },
+  "NC-coin-change-ii.cpp": {
+    "added": "2026-12-20",
+    "answer": "DP Hard",
+    "due": "2026-12-20",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/coin-change-ii/history?list=neetcode150&submissionIndex=0",
+    "reps": 0
+  },
   "NC-decode-ways.cpp": {
     "added": "2026-12-19",
     "answer": "this is dp (but it feels like backtracking)",

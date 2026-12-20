@@ -1,0 +1,53 @@
+DP FAMILIES — CHEAT SHEET
+
+1. Linear (1-D)
+   - State: dp[i] = best/count up to (or from) position i
+   - Choice: take or skip this element; take 1 or 2 steps
+   - Examples: Climbing Stairs, House Robber, Decode Ways
+
+2. Unbounded knapsack (items reusable)
+   - State: dp[amount] (+ coin index when counting combinations)
+   - Choice: use one more of this item, or move on to the next
+   - Examples: Coin Change, Coin Change II, Combination Sum IV
+   - Note: combinations -> coins in outer loop; orderings -> amount in outer loop
+
+## seems like bottom up are easier to do for these.
+https://neetcode.io/problems/coin-change/question?list=neetcode150
+https://neetcode.io/problems/coin-change-ii/history?list=neetcode150&submissionIndex=0
+
+3. 0/1 knapsack (each item once)
+   - State: dp[i][sum]
+   - Choice: use item i once, or skip it
+   - Examples: Partition Equal Subset Sum, Target Sum
+
+4. Two sequences
+   - State: dp[i][j] = answer for prefixes a[0..i], b[0..j]
+   - Choice: match the characters, or drop one from either side
+   - Examples: Longest Common Subsequence, Edit Distance
+
+5. Grid
+   - State: dp[r][c]
+   - Choice: came from above or from the left
+   - Examples: Unique Paths, Minimum Path Sum
+
+6. LIS-style
+   - State: dp[i] = best ending AT i
+   - Choice: which earlier j < i to extend
+   - Examples: Longest Increasing Subsequence
+
+7. Intervals
+   - State: dp[l][r] = answer for the range l..r
+   - Choice: where to split the range
+   - Examples: Palindromic Substrings, Burst Balloons
+
+8. State machine
+   - State: dp[i][state]
+   - Choice: which state to move to next
+   - Examples: Best Time to Buy/Sell Stock with Cooldown
+
+RECIPE (works for all)
+  1. State: write what dp[...] means as a sentence
+  2. Choice: what is the ONE last/next decision? (not a big split)
+  3. Base cases: empty string, amount 0, end of array
+  4. Order: top-down + memo, or bottom-up so needed values are ready
+  Memo works only if same parameters -> same answer (no path info in the state)
