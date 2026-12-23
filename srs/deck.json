@@ -6,7 +6,7 @@
     "ease": 2.5,
     "interval": 0,
     "lapses": 0,
-    "question": "",
+    "question": "https://neetcode.io/problems/coin-change/question",
     "reps": 0
   },
   "NC-coin-change-ii.cpp": {
@@ -39,14 +39,55 @@
     "question": "https://neetcode.io/problems/eating-bananas/solution?list=neetcode150",
     "reps": 0
   },
-  "NC-task-scheduling.cpp": {
-    "added": "2026-12-19",
-    "answer": "math, annoying edge cases",
-    "due": "2026-12-19",
+  "NC-minimum-sorted-array.cpp": {
+    "added": "2026-12-22",
+    "answer": "binary search TTT FFFF (use last element as anchor)",
+    "due": "2026-12-22",
     "ease": 2.5,
     "interval": 0,
     "lapses": 0,
+    "question": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150",
+    "reps": 0
+  },
+  "NC-search-2d-matrix.cpp": {
+    "added": "2026-12-22",
+    "answer": "binary search",
+    "due": "2026-12-22",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150",
+    "reps": 0
+  },
+  "NC-search-in-rotated-sorted-array.cpp": {
+    "added": "2026-12-22",
+    "answer": "binary search, can do 3 pass, 2 pass, or 1 pass (eliminatee)",
+    "due": "2026-12-22",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150",
+    "reps": 0
+  },
+  "NC-task-scheduling.cpp": {
+    "added": "2026-12-19",
+    "answer": "math, annoying edge cases",
+    "due": "2026-12-25",
+    "ease": 2.5,
+    "interval": 1,
+    "lapses": 0,
+    "last": "2026-12-24",
     "question": "https://neetcode.io/problems/task-scheduling/question?list=neetcode150",
+    "reps": 1
+  },
+  "maximum-product-subarray.cpp": {
+    "added": "2026-12-23",
+    "answer": "dp 1d",
+    "due": "2026-12-23",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150",
     "reps": 0
   }
 }
