@@ -37,45 +37,42 @@ typedef pair<ull, ull> pull;
 
 class Solution {
 public:
-  bool f = false;
-  int dp[10001] = {};
+  vector<vector<int>> dp;
+  int dfs(string &s, string &t, int left, int right) {
+    if (right == t.size()) {
+      dp[left][right] = 1;
+      return 1;
+    }
+    if (left == s.size()) {
+      dp[left][right] = 0;
+      return 0;
+    }
+    if (dp[left][right] != -1) {
+      return dp[left][right];
+    }
+    int ans = dfs(s, t, left + 1, right); // skip
+    if (s[left] == t[right]) {
+      ans += dfs(s, t, left + 1, right + 1); // take
+    }
 
-  int coinChange(vector<int> &coins, int amount) {
-    for (int i = 0; i < 10001; ++i) {
-      dp[i] = amount + 1;
-    }
-    dp[0] = 0;
-    // dp[1] = -1 or 1
-    // dp[2] = min memo[2-coin[i]] or -1 or 1 (coin exist)
-    // dp[3] = min memo[3-coin[i]] or -1 or 1 (coin exist)
-    // dp[4] = min memo[4-coin[i]] or -1 or 1 (coin exist)
-    // all the way up to dp[amount]
+    dp[left][right] = ans;
+    return ans;
+  }
+  // caaat
+  // cat
+  // c -> a1 a2 a3 t0
+  // a1
 
-    for (int i = 1; i <= amount; ++i) {
-      for (auto c : coins) {
-        int leftOver = i - c;
-        if (i - c < 0)
-          continue;
-        dp[i] = min(dp[i], dp[leftOver] + 1);
-      }
-    }
-    if (dp[amount] > amount) {
-      return -1;
-    }
-    return dp[amount];
+  int numDistinct(string s, string t) {
+    dp = vector<vector<int>>(1001, vector<int>(1001, -1));
+    int ans = 0;
+    ans += dfs(s, t, 0, 0);
+    return ans;
   }
 };
 
-// t=3
-// 1 2 3
-// 1 1 1 (3)
-// 1 1 2 (ff)
-// 1 1 3 (ff)
-// 1 2 (2)
-// 1 3 (ff)
-// 2 2 (ff)
-// 2 3 (ff)
-// 3 (1)
+// order matters
+//
 
 void tc() {}
 
@@ -94,7 +91,6 @@ int main() {
   }
 
   // LC
-
   return 0;
 }
 

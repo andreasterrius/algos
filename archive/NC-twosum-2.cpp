@@ -35,36 +35,46 @@ typedef pair<ull, ull> pull;
   that means
 #define MODL 1000000007
 
-#define END ('z' + 1)
-#define TEMP ('z' + 2)
-
-int bs(int target, vector<int> &nums) {
-  int lo = 0, hi = nums.size() - 1;
-  while (lo <= hi) {
-    int mid = lo + (hi - lo) / 2;
-    if (nums[mid] == target)
-      return mid;
-    else if (nums[mid] < target)
-      lo = mid + 1;
-    else
-      hi = mid - 1;
-  }
-  return -1;
-}
-
-class Solution {
+class TimeMap {
 public:
-  vector<int> twoSum(vector<int> &numbers, int target) {
-    for (int i = 0; i < numbers.size(); ++i) {
-      int curr = numbers[i];
-      int toFind = target - curr;
-      int idx = bs(toFind, numbers);
-      // cout << curr << " " << toFind << " " << idx << endl;
-      if (idx != -1 && idx != i) {
-        return {min(i, idx) + 1, max(i, idx) + 1};
+  unordered_map<string, vector<pair<int, string>>> store;
+
+  TimeMap() {}
+
+  // 1 2 100 230, t: 70
+  // T T F F
+  //   h l
+
+  // 1 2 100 230, t: 0
+  // F F F   F
+  //
+
+  int bs(vector<pair<int, string>> &inner, int target) {
+    int lo = 0, hi = inner.size() - 1;
+    while (lo <= hi) {
+      int mid = lo + (hi - lo) / 2;
+      if (target >= inner[mid].first) {
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
       }
     }
-    return {-1};
+    return hi;
+  }
+
+  void set(string key, string value, int timestamp) {
+    store[key].push_back({timestamp, value});
+  }
+
+  string get(string key, int timestamp) {
+    if (store.find(key) == store.end()) {
+      return "";
+    }
+
+    int k = bs(store[key], timestamp);
+    if (k == -1)
+      return "";
+    return store[key][k].second;
   }
 };
 

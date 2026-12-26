@@ -2,12 +2,13 @@
   "NC-coin-change-i.cpp": {
     "added": "2026-12-20",
     "answer": "DP medium (bottom up seems easier for this one)",
-    "due": "2026-12-20",
-    "ease": 2.5,
-    "interval": 0,
+    "due": "2026-12-26",
+    "ease": 2.35,
+    "interval": 1,
     "lapses": 0,
+    "last": "2026-12-25",
     "question": "https://neetcode.io/problems/coin-change/question",
-    "reps": 0
+    "reps": 1
   },
   "NC-coin-change-ii.cpp": {
     "added": "2026-12-20",
@@ -29,14 +30,55 @@
     "question": "https://neetcode.io/problems/decode-ways/question?list=neetcode150",
     "reps": 0
   },
-  "NC-koko-banana.cpp": {
-    "added": "2026-12-19",
-    "answer": "binary search, but canFinish is a custom check",
-    "due": "2026-12-19",
+  "NC-distinct-subsequence.cpp": {
+    "added": "2026-12-26",
+    "answer": "dp 2d, I came up with top down, but it feels like bottomup-able once you figured out the state",
+    "due": "2026-12-26",
     "ease": 2.5,
     "interval": 0,
     "lapses": 0,
+    "question": "https://neetcode.io/problems/count-subsequences/question?list=neetcode150",
+    "reps": 0
+  },
+  "NC-edit-distance.cpp": {
+    "added": "2026-12-25",
+    "answer": "dp 2d",
+    "due": "2026-12-25",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/edit-distance/question?list=neetcode150",
+    "reps": 0
+  },
+  "NC-koko-banana.cpp": {
+    "added": "2026-12-19",
+    "answer": "binary search, but canFinish is a custom check",
+    "due": "2026-12-26",
+    "ease": 2.5,
+    "interval": 1,
+    "lapses": 0,
+    "last": "2026-12-25",
     "question": "https://neetcode.io/problems/eating-bananas/solution?list=neetcode150",
+    "reps": 1
+  },
+  "NC-kth-largest-in-a-stream.cpp": {
+    "added": "2026-12-25",
+    "answer": "multiset?",
+    "due": "2026-12-25",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150",
+    "reps": 0
+  },
+  "NC-minimum-interval-to-include-each-query.cpp": {
+    "added": "2026-12-26",
+    "answer": "pq + meeting rooms, crazy implementation though",
+    "due": "2026-12-26",
+    "ease": 2.5,
+    "interval": 0,
+    "lapses": 0,
+    "question": "https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150",
     "reps": 0
   },
   "NC-minimum-sorted-array.cpp": {
@@ -52,12 +94,13 @@
   "NC-search-2d-matrix.cpp": {
     "added": "2026-12-22",
     "answer": "binary search",
-    "due": "2026-12-22",
+    "due": "2026-12-26",
     "ease": 2.5,
-    "interval": 0,
+    "interval": 1,
     "lapses": 0,
+    "last": "2026-12-25",
     "question": "https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150",
-    "reps": 0
+    "reps": 1
   },
   "NC-search-in-rotated-sorted-array.cpp": {
     "added": "2026-12-22",
