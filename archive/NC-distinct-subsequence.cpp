@@ -35,6 +35,58 @@ typedef pair<ull, ull> pull;
 
 #define MODL 1000000007
 
+// BOTTOM UP SOLUTION
+class Solution {
+public:
+  vector<vector<int>> dp;
+  int numDistinct(string s, string t) {
+    dp = vector<vector<int>>(1001, vector<int>(1001, 0));
+
+    // base case
+    for (int right = 0; right < s.size(); ++right) {
+      if (t.back() == s[right]) {
+        dp[t.size() - 1][right] = 1;
+      }
+    }
+
+    // fill dp table
+    for (int bot = t.size() - 2; bot >= 0; bot--) {
+      unsigned int runningSum = 0;
+      for (int right = s.size() - 1; right >= 0; right--) {
+        if (s[right] == t[bot]) {
+          dp[bot][right] = runningSum;
+        }
+        runningSum += dp[bot + 1][right];
+      }
+    }
+    for (int bot = 0; bot < t.size(); ++bot) {
+      for (int right = 0; right < s.size(); ++right) {
+        cout << dp[bot][right] << " ";
+      }
+      cout << endl;
+    }
+    unsigned int ans = 0;
+    for (int right = 0; right < s.size(); ++right) {
+      ans += dp[0][right];
+    }
+    return ans;
+  }
+  // x c a a a t
+  // c 3
+  // a   1 1 1
+  // t         1
+
+  // x c a c t
+  // c 1
+  // a   1
+  // t       1
+
+  // [] x x y x y
+  //  x 2  2   1
+  //  y     1   1
+};
+
+/// TOP DOWN SOLUTION
 class Solution {
 public:
   vector<vector<int>> dp;
